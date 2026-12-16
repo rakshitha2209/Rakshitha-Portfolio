@@ -1,0 +1,211 @@
+.wrap {
+  display: grid;
+  gap: 1rem;
+}
+
+.frame {
+  position: relative;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #fbf7f0;
+  box-shadow: var(--shadow-soft), 0 0 0 1px var(--hairline);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.live {
+  touch-action: none; /* finger paints instead of scrolling the page */
+  cursor: crosshair;
+}
+
+.live:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--step-1);
+  color: #6f5f55;
+}
+
+/* ---------- toolbar ---------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.group input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.swatch {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.swatch::before {
+  content: '';
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+  transition: scale 200ms var(--ease-out);
+}
+
+.swatch:has(input:checked) {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.swatch:has(input:checked)::before {
+  scale: 0.85;
+}
+
+.swatch:has(input:focus-visible),
+.pill:has(input:focus-visible),
+.size:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0.25rem 0.8rem;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  color: var(--text);
+  font-size: var(--step--1);
+  cursor: pointer;
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.pill:has(input:checked) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+:root[data-theme='dark'] .pill:has(input:checked) {
+  color: var(--espresso);
+}
+
+.size {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.dot {
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.size:has(input:checked) {
+  background: var(--wash);
+}
+
+.size:has(input:checked) .dot {
+  background: var(--accent);
+}
+
+.actions {
+  display: flex;
+  gap: 0.4rem;
+  margin-left: auto;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.25rem;
+  padding: 0.25rem 0.9rem;
+  border: 1px solid var(--cappuccino);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--accent);
+  font-size: var(--step--1);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 200ms ease, scale 200ms var(--ease-out);
+}
+
+.action:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.action:active:not(:disabled) {
+  scale: 0.95;
+}
+
+@media (hover: hover) {
+  .action:hover:not(:disabled) {
+    background: var(--wash);
+  }
+}
+
+.save {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+:root[data-theme='dark'] .save {
+  color: var(--espresso);
+}
+
+.save svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 560px) {
+  .toolbar {
+    gap: 0.6rem 0.75rem;
+  }
+  .actions {
+    margin-left: 0;
+  }
+}

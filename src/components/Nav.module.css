@@ -1,0 +1,189 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  border-bottom: 1px solid transparent;
+  padding-top: env(safe-area-inset-top);
+  transition: background-color 400ms ease, border-color 400ms ease, backdrop-filter 400ms ease, translate 500ms var(--ease-out);
+}
+
+.header[data-scrolled] {
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom-color: var(--hairline);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  height: 4.25rem;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: 0;
+  margin-right: auto;
+}
+
+.links {
+  display: flex;
+  gap: 1.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.links a {
+  position: relative;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: var(--step--1);
+  letter-spacing: 0.04em;
+  padding-block: 0.25rem;
+  transition: color 250ms ease;
+}
+
+.links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 350ms var(--ease-out);
+}
+
+.links a:hover,
+.links a:focus-visible,
+.links a[aria-current] {
+  color: var(--accent);
+}
+
+.links a:hover::after,
+.links a:focus-visible::after,
+.links a[aria-current]::after {
+  transform: scaleX(1);
+}
+
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: var(--step--1);
+  transition: border-color 250ms ease, color 250ms ease, background-color 250ms ease;
+}
+
+.kbd:hover {
+  color: var(--accent);
+  border-color: var(--cappuccino);
+  background: var(--wash);
+}
+
+.kbd kbd {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+/* Reading progress: a hairline that fills as you scroll */
+.progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--tan), var(--cappuccino) 35%, var(--caramel) 65%, var(--accent));
+  transform-origin: left;
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.header[data-scrolled] .progress {
+  opacity: 1;
+}
+
+/* Touch / small-screen menu trigger */
+.menuBtn {
+  display: none;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.4rem 0.4rem 0.95rem;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
+  color: var(--text);
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 250ms ease, border-color 250ms ease, scale 200ms var(--ease-out);
+}
+
+.menuBtn:active {
+  scale: 0.96;
+}
+
+.burger {
+  display: grid;
+  place-content: center;
+  gap: 4px;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.burger span {
+  display: block;
+  width: 0.8rem;
+  height: 1.5px;
+  border-radius: 1px;
+  background: var(--bg);
+  transition: translate 350ms var(--ease-out), width 350ms var(--ease-out);
+}
+
+.burger span:last-child {
+  width: 0.55rem;
+}
+
+@media (hover: hover) {
+  .menuBtn:hover {
+    border-color: var(--cappuccino);
+    background: var(--wash);
+  }
+  .menuBtn:hover .burger span:last-child {
+    width: 0.8rem;
+  }
+}
+
+/* Below tablet-landscape, or on any touch device: links fold into the menu sheet */
+@media (max-width: 860px), (pointer: coarse) {
+  .links,
+  .kbd {
+    display: none;
+  }
+  .menuBtn {
+    display: inline-flex;
+  }
+  .nav {
+    height: 3.75rem;
+  }
+  .header[data-hidden]:not(:focus-within) {
+    translate: 0 -100%;
+  }
+}

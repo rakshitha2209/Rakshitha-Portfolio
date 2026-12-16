@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Rakshitha Murthy · Frontend engineer & painter</title>
+    <meta
+      name="description"
+      content="Rakshitha Murthy is a senior frontend engineer and painter in Bengaluru, building accessible, fast web interfaces with React, TypeScript and Angular."
+    />
+    <meta name="theme-color" content="#f8f2e9" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Rakshitha Murthy · Frontend engineer & painter" />
+    <meta
+      property="og:description"
+      content="Accessible, fast web interfaces by day; paintings off the screen. Based in Bengaluru."
+    />
+    <meta property="og:image" content="/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+    <script>
+      // Apply saved theme / motion preferences before first paint (no flash).
+      try {
+        var t = localStorage.getItem('rm-theme');
+        if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+        var m = localStorage.getItem('rm-motion');
+        if (m === 'reduce' || m === 'full') document.documentElement.dataset.motion = m;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

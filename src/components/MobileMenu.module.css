@@ -1,0 +1,211 @@
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background:
+    radial-gradient(120% 60% at 100% 0%, color-mix(in srgb, var(--latte) 85%, transparent), transparent 60%),
+    radial-gradient(90% 50% at 0% 100%, color-mix(in srgb, var(--cappuccino) 45%, transparent), transparent 70%),
+    var(--bg);
+}
+
+:root[data-theme='dark'] .sheet {
+  background:
+    radial-gradient(120% 60% at 100% 0%, color-mix(in srgb, var(--mocha) 45%, transparent), transparent 60%),
+    radial-gradient(90% 50% at 0% 100%, color-mix(in srgb, var(--espresso) 60%, transparent), transparent 70%),
+    var(--bg);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 3.75rem;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+}
+
+.close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.4rem 0.4rem 0.95rem;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
+  color: var(--text);
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.x {
+  position: relative;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.x span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.8rem;
+  height: 1.5px;
+  margin: -0.75px 0 0 -0.4rem;
+  background: var(--bg);
+  rotate: 45deg;
+}
+
+.x span:last-child {
+  rotate: -45deg;
+}
+
+.body {
+  display: flex;
+  align-items: center;
+  padding-block: 1.5rem;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+.link {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 0.35rem;
+  color: var(--text);
+  text-decoration: none;
+  transition: color 250ms ease, translate 350ms var(--ease-out);
+}
+
+.index {
+  min-width: 1.6rem;
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.label {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 11vw, 4.5rem);
+  line-height: 1.08;
+}
+
+.link[aria-current] {
+  color: var(--accent);
+}
+
+.link[aria-current] .label {
+  font-style: italic;
+}
+
+.link[aria-current] .index {
+  color: var(--accent);
+}
+
+.link:active {
+  translate: 0.4rem 0;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--accent);
+    translate: 0.4rem 0;
+  }
+}
+
+.foot {
+  display: grid;
+  gap: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.prefs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  color: var(--text);
+  font-size: var(--step--1);
+  cursor: pointer;
+  transition: border-color 250ms ease, background-color 250ms ease, scale 200ms var(--ease-out);
+}
+
+.pill:active,
+.close:active {
+  scale: 0.96;
+}
+
+.pill[aria-pressed='true'] {
+  border-color: var(--cappuccino);
+  background: var(--wash);
+}
+
+.dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  transition: background-color 250ms ease;
+}
+
+.dot[data-on] {
+  background: var(--accent);
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.textBtn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+@media (min-width: 600px) {
+  .foot {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+}

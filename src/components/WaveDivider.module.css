@@ -1,0 +1,51 @@
+.wrap {
+  pointer-events: none;
+}
+
+.track {
+  position: relative;
+  height: 40px;
+  overflow: hidden;
+  /* fade the ends so the line feels painted, not ruled */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+}
+
+.line {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 200%;
+  max-width: none;
+  height: 100%;
+  fill: none;
+  stroke: var(--caramel);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.55;
+  animation: drift linear infinite;
+}
+
+.line path {
+  vector-effect: non-scaling-stroke;
+}
+
+.second {
+  stroke: var(--cappuccino);
+  opacity: 0.7;
+  animation-direction: reverse;
+}
+
+@keyframes drift {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) .line {
+    animation: none;
+  }
+}
+:root[data-motion='reduce'] .line {
+  animation: none;
+}

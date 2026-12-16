@@ -1,0 +1,76 @@
+.waves {
+  position: absolute;
+  inset: -55% 0 -70% 0;
+  pointer-events: none;
+  overflow: hidden;
+  mix-blend-mode: var(--wave-blend);
+  opacity: var(--wave-strength);
+}
+
+.waves[data-position='back'] {
+  z-index: 0;
+}
+
+.waves[data-position='front'] {
+  z-index: 2;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.bob {
+  position: absolute;
+  inset: -6% 0 0 0;
+  animation: bob ease-in-out infinite alternate;
+}
+
+.drift {
+  width: 200%;
+  max-width: none;
+  height: 100%;
+  animation: drift linear infinite;
+}
+
+.drift[data-reverse] {
+  animation-direction: reverse;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes bob {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+/* Static paint washes when motion is reduced */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) .bob,
+  :root:not([data-motion='full']) .drift {
+    animation: none;
+  }
+}
+:root[data-motion='reduce'] .bob,
+:root[data-motion='reduce'] .drift {
+  animation: none;
+}
+
+/* On narrow screens, stretch the washes so they keep their long, slow sway */
+@media (max-width: 640px) {
+  .waves {
+    inset: -90% -80% -110% -80%;
+  }
+}

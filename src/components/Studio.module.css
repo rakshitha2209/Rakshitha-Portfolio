@@ -1,0 +1,342 @@
+.wrap {
+  position: relative;
+  width: 100%;
+  /* illustration palette (light) */
+  --st-blob: color-mix(in srgb, var(--latte) 70%, var(--cream));
+  --st-sky: #dfe9f2;
+  --st-frame: var(--wood);
+  --st-wood: var(--wood);
+  --st-wood-dark: var(--wood-dark);
+  --st-rug: color-mix(in srgb, var(--cappuccino) 55%, transparent);
+  --st-skin: #d6a283;
+  --st-skin-shade: #bf8a6c;
+  --st-hair: #161113;
+  --st-hair-light: #3a3036;
+  --st-gold: #e8b631;
+  --st-sweater: #8e1b22;
+  --st-sweater-shade: #6c141a;
+  --st-pants: #3a2f2b;
+  --st-shoe: #5a3a2a;
+  --st-bolt: #f0c75e;
+  --st-pot: #b4795a;
+  --st-pot-rim: #9c6448;
+  --st-mug: var(--mocha);
+  --st-lamp: #5a4236;
+  --st-bulb: #efe6d6;
+  --st-palette: #ecdcc6;
+}
+
+:root[data-theme='dark'] .wrap {
+  --st-blob: color-mix(in srgb, var(--mocha) 32%, #1f1611);
+  --st-sky: #2a1f1a;
+  --st-frame: #7a5238;
+  --st-wood: #8a5e42;
+  --st-wood-dark: #64412f;
+  --st-rug: color-mix(in srgb, var(--mocha) 45%, transparent);
+  --st-skin: #c99577;
+  --st-skin-shade: #ad7c60;
+  --st-sweater: #8a1d24;
+  --st-sweater-shade: #66151b;
+  --st-lamp: #c4ab92;
+  --st-bulb: #ffe7a8;
+  --st-palette: #dccbb3;
+}
+
+.art {
+  position: relative;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* ---------- fills ---------- */
+.blob { fill: var(--st-blob); transition: fill 600ms ease; }
+.sky { fill: var(--st-sky); transition: fill 600ms ease; }
+.frame { stroke: var(--st-frame); }
+.wood { fill: var(--st-wood); }
+.woodDark { fill: var(--st-wood-dark); }
+.woodStroke { stroke: var(--st-wood); }
+.woodDarkStroke { stroke: var(--st-wood-dark); }
+.edge { stroke: var(--st-wood-dark); stroke-width: 1.5; }
+.rug { fill: var(--st-rug); }
+.skin { fill: var(--st-skin); }
+.skinShade { fill: var(--st-skin-shade); }
+.skinShadeStroke { stroke: var(--st-skin-shade); }
+.hair { fill: var(--st-hair); }
+.hairLight { stroke: var(--st-hair-light); }
+.sweater { fill: var(--st-sweater); }
+.sweaterShade { fill: var(--st-sweater-shade); }
+.sweaterStroke { stroke: var(--st-sweater); }
+.sweaterShadeStroke { stroke: var(--st-sweater-shade); }
+.pants { fill: var(--st-pants); }
+.shoe { fill: var(--st-shoe); }
+.bolt { fill: var(--st-bolt); }
+.gold { fill: var(--st-gold); }
+.goldStroke { stroke: var(--st-gold); }
+.pot { fill: var(--st-pot); }
+.potRim { fill: var(--st-pot-rim); }
+.mug { fill: var(--st-mug); }
+.mugStroke { stroke: var(--st-mug); }
+.lamp { fill: var(--st-lamp); }
+.lampStroke { stroke: var(--st-lamp); }
+.palette { fill: var(--st-palette); }
+
+.bulb {
+  fill: var(--st-bulb);
+  transition: fill 500ms ease;
+}
+
+/* ---------- day / night ---------- */
+.sun {
+  fill: #f3d39a;
+  transition: opacity 600ms ease;
+}
+.night {
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+:root[data-theme='dark'] .sun { opacity: 0; }
+:root[data-theme='dark'] .night { opacity: 1; }
+
+/* Lamp light: off by day, flickers on at dusk */
+.light {
+  opacity: 0;
+  transition: opacity 700ms ease;
+  pointer-events: none;
+}
+:root[data-theme='dark'] .light {
+  opacity: 1;
+  animation: lamp-on 900ms ease-out;
+}
+:root[data-theme='dark'] .bulb {
+  filter: drop-shadow(0 0 6px #ffd98f);
+}
+
+@keyframes lamp-on {
+  0% { opacity: 0; }
+  12% { opacity: 0.85; }
+  20% { opacity: 0.15; }
+  32% { opacity: 1; }
+  40% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+/* ---------- little lives ---------- */
+.sway {
+  transform-origin: 284px 270px;
+  animation: sway 5.5s ease-in-out infinite alternate;
+}
+@keyframes sway {
+  from { rotate: -3deg; }
+  to { rotate: 3deg; }
+}
+
+.brushArm {
+  transform-origin: 398px 244px;
+  animation: dab 3.2s ease-in-out infinite;
+}
+@keyframes dab {
+  0%, 100% { rotate: 0deg; }
+  45% { rotate: -4deg; }
+  55% { rotate: -3deg; }
+}
+
+.eyes ellipse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 5s infinite;
+}
+@keyframes blink {
+  0%, 94%, 100% { scale: 1 1; }
+  97% { scale: 1 0.1; }
+}
+
+.cursor {
+  animation: caret 1.1s steps(1) infinite;
+}
+@keyframes caret {
+  50% { opacity: 0; }
+}
+
+.steam {
+  fill: none;
+  stroke: color-mix(in srgb, var(--text-muted) 55%, transparent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 6 30;
+  animation: steam 2.8s linear infinite;
+}
+.steam2 { animation-delay: -1.4s; }
+@keyframes steam {
+  from { stroke-dashoffset: 30; opacity: 0; }
+  30% { opacity: 1; }
+  to { stroke-dashoffset: -6; opacity: 0; }
+}
+
+.fresh {
+  fill: none;
+  stroke: var(--mocha);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 80;
+  animation: paint 6.4s var(--ease-out) infinite;
+}
+@keyframes paint {
+  0% { stroke-dashoffset: 80; }
+  40%, 85% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+.specks circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: float 7s ease-in-out infinite alternate;
+}
+.specks circle:nth-child(2) { animation-delay: -2s; }
+.specks circle:nth-child(3) { animation-delay: -4s; }
+.specks circle:nth-child(4) { animation-delay: -1s; }
+@keyframes float {
+  from { translate: 0 0; }
+  to { translate: 0 -10px; }
+}
+
+/* ---------- lamp switch (button laid over the lamp) ---------- */
+.lampSwitch {
+  position: absolute;
+  left: 6%;
+  top: 35%;
+  width: 19%;
+  height: 29%;
+  padding: 0;
+  border: 0;
+  border-radius: 40%;
+  background: transparent;
+  cursor: pointer;
+}
+.lampSwitch:focus-visible {
+  outline: 2px dashed var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------- voice spells ---------- */
+.voice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.mic {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.95rem 0.35rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--tan) 70%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  color: var(--warm);
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color 250ms ease, border-color 250ms ease, scale 200ms var(--ease-out);
+}
+
+.mic svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.mic:active {
+  scale: 0.95;
+}
+
+@media (hover: hover) {
+  .mic:hover {
+    background: color-mix(in srgb, var(--tan) 18%, transparent);
+  }
+}
+
+.mic[aria-pressed='true'] {
+  border-color: var(--warm);
+  background: color-mix(in srgb, var(--tan) 22%, transparent);
+}
+
+/* a soft "recording" pulse while listening */
+.mic[aria-pressed='true'] svg {
+  animation: listen 1.4s ease-in-out infinite;
+}
+
+@keyframes listen {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.voiceHint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.voiceHint em {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--warm);
+}
+
+/* "Lumos!" / "Nox!" floats up beside the lamp */
+.flash {
+  position: absolute;
+  left: 4%;
+  top: 22%;
+  pointer-events: none;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.3rem, 3vw, 1.9rem);
+  color: #e8b631;
+  text-shadow: 0 0 18px rgba(255, 217, 143, 0.75);
+  opacity: 0;
+  animation: spell 1.8s var(--ease-out) forwards;
+}
+
+.flash[data-spell='Nox'] {
+  color: var(--text-muted);
+  text-shadow: none;
+}
+
+@keyframes spell {
+  0% { opacity: 0; translate: 0 10px; }
+  20% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; translate: 0 -18px; }
+}
+
+/* Pet-the-puppy hit area, laid over the pixel puppy under the desk */
+.puppySpot {
+  position: absolute;
+  left: 27%;
+  top: 84%;
+  width: 12.5%;
+  height: 11%;
+  padding: 0;
+  border: 0;
+  border-radius: 40%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.puppySpot:focus-visible {
+  outline: 2px dashed var(--focus);
+  outline-offset: 2px;
+}

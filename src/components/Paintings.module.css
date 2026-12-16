@@ -1,0 +1,365 @@
+.brush {
+  width: min(13rem, 70%);
+  height: auto;
+  margin-top: -0.4rem;
+  overflow: visible;
+}
+
+.brush path {
+  fill: none;
+  stroke: var(--tan);
+  stroke-width: 5;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+
+/* A small exhibition wall: three portraits hung at slightly different heights */
+.wall {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+  align-items: start;
+}
+
+.figure {
+  margin: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.figure[data-slot='1'] {
+  margin-top: clamp(1.5rem, 5vw, 3.5rem);
+}
+
+.figure[data-slot='2'] {
+  margin-top: clamp(0.5rem, 2vw, 1.25rem);
+}
+
+/* ---------- flip card ---------- */
+.figure {
+  position: relative;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--ar, 4 / 3);
+  perspective: 1600px;
+}
+
+.inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 900ms cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+.card[data-flipped] .inner {
+  transform: rotateY(180deg);
+}
+
+/* a small "this turns" tilt on hover, before it is flipped */
+@media (hover: hover) {
+  .card:not([data-flipped]):hover .inner {
+    transform: rotateY(-9deg);
+  }
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  box-shadow: var(--shadow-soft), 0 0 0 1px var(--hairline);
+}
+
+.back {
+  transform: rotateY(180deg);
+  background: var(--surface);
+}
+
+/* ---------- front: a cover in the site palette ---------- */
+.front {
+  background:
+    radial-gradient(120% 70% at 15% 12%, color-mix(in srgb, var(--latte) 90%, transparent), transparent 60%),
+    radial-gradient(90% 60% at 90% 95%, color-mix(in srgb, var(--caramel) 45%, transparent), transparent 70%),
+    linear-gradient(160deg, var(--cream-deep), var(--cappuccino));
+}
+
+.front[data-cover="1"] {
+  background:
+    radial-gradient(90% 80% at 85% 15%, color-mix(in srgb, var(--latte) 90%, transparent), transparent 60%),
+    radial-gradient(100% 60% at 10% 100%, color-mix(in srgb, var(--mocha) 30%, transparent), transparent 70%),
+    linear-gradient(200deg, var(--cream-deep), var(--cappuccino));
+}
+
+.front[data-cover="2"] {
+  background:
+    radial-gradient(70% 60% at 50% 30%, color-mix(in srgb, var(--latte) 95%, transparent), transparent 70%),
+    radial-gradient(120% 50% at 50% 110%, color-mix(in srgb, var(--caramel) 50%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--cream-deep), var(--cappuccino));
+}
+
+:root[data-theme="dark"] .front {
+  background:
+    radial-gradient(120% 70% at 15% 12%, color-mix(in srgb, var(--mocha) 55%, transparent), transparent 60%),
+    radial-gradient(90% 60% at 90% 95%, color-mix(in srgb, var(--caramel) 25%, transparent), transparent 70%),
+    linear-gradient(160deg, #2b2019, #3e2617);
+}
+
+/* cover image, then paper grain, then a soft veil so the label reads clearly */
+.coverImg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.front::before,
+.front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.front::before {
+  opacity: 0.1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.9%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 .24 0 0 0 0 .15 0 0 0 0 .09 0 0 0 1 0%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E");
+}
+
+.front::after {
+  background: radial-gradient(75% 42% at 50% 50%, color-mix(in srgb, var(--cream) 82%, transparent), color-mix(in srgb, var(--cream) 0%, transparent));
+}
+
+:root[data-theme="dark"] .coverImg {
+  filter: brightness(0.55) saturate(0.9);
+}
+
+:root[data-theme="dark"] .front::after {
+  background: radial-gradient(75% 42% at 50% 50%, color-mix(in srgb, #1f1611 78%, transparent), transparent);
+}
+
+.cover {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: center;
+  cursor: pointer;
+}
+
+.cover:focus-visible {
+  outline-offset: -6px;
+}
+
+.coverNo {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.coverTitle {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.5rem, 1rem + 1.6vw, 2.4rem);
+  line-height: 1.05;
+  color: var(--accent-strong);
+}
+
+.coverHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  color: var(--accent);
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  transition: background-color 250ms ease, color 250ms ease;
+}
+
+.coverHint svg,
+.turnBack svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (hover: hover) {
+  .cover:hover .coverHint {
+    background: var(--accent);
+    color: var(--bg);
+  }
+}
+
+.cover:active .coverHint {
+  scale: 0.96;
+}
+
+/* ---------- back: the painting ---------- */
+.frame {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.frame:focus-visible {
+  outline-offset: -4px;
+}
+
+.frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1400ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .frame:hover img {
+    transform: scale(1.03);
+  }
+}
+
+.turnBack {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid color-mix(in srgb, #fff 50%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--accent);
+  cursor: pointer;
+  transition: scale 200ms var(--ease-out);
+}
+
+.turnBack:active {
+  scale: 0.92;
+}
+
+.turnBack:focus-visible {
+  border-radius: 50%;
+}
+
+.caption {
+  display: grid;
+  gap: 0.1rem;
+  padding-left: 0.1rem;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--step-1);
+  line-height: 1.25;
+}
+
+.meta {
+  font-size: var(--step--1);
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+
+.dots {
+  display: none;
+}
+
+/* Phones: the wall becomes a full-bleed swipe gallery that snaps to each piece */
+@media (max-width: 640px) {
+  .wall {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-inline: calc(-1 * max(var(--gutter), env(safe-area-inset-left)));
+    padding-inline: max(var(--gutter), env(safe-area-inset-left));
+    padding-bottom: 0.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: max(var(--gutter), env(safe-area-inset-left));
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .wall::-webkit-scrollbar {
+    display: none;
+  }
+  /* One shared height so the row reads as a sequence; width follows each painting */
+  .figure,
+  .figure[data-slot] {
+    flex: none;
+    grid-row: auto;
+    width: auto;
+    margin-top: 0;
+    justify-self: auto;
+    scroll-snap-align: start;
+  }
+  .figure:last-child {
+    margin-right: max(var(--gutter), env(safe-area-inset-right));
+  }
+  .card {
+    width: auto;
+    height: min(52svh, 25rem, calc((100vw - 4.5rem) / var(--arn, 1.333)));
+  }
+  .caption {
+    max-width: calc(min(52svh, 25rem, calc((100vw - 4.5rem) / var(--arn, 1.333))) * var(--arn, 1.333));
+  }
+  .dots {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1.25rem;
+  }
+  .dots span:not(.count) {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: var(--radius-pill);
+    background: var(--cappuccino);
+    transition: width 400ms var(--ease-out), background-color 300ms ease;
+  }
+  .dots span[data-on] {
+    width: 1.5rem;
+    background: var(--accent);
+  }
+  .count {
+    margin-left: auto;
+    font-size: var(--step--1);
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+  }
+}

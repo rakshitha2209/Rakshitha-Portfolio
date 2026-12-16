@@ -1,0 +1,59 @@
+.section {
+  padding-block: clamp(4.5rem, 10vw, 8rem);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.head {
+  position: sticky;
+  top: 6.5rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+/* Section numbers sit on a small dab of warm paint */
+.index {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  color: var(--warm);
+  font-weight: 600;
+  margin-right: 0.35rem;
+  padding: 0.15em 0.5em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3Cpath d='M6 16C4 8 16 3 30 4s26 2 25 11-12 12-27 12S8 24 6 16z' fill='%23c9a27e' fill-opacity='.38'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+.title {
+  font-size: var(--step-3);
+}
+
+.lede {
+  color: var(--text-muted);
+  max-width: 22rem;
+}
+
+.body {
+  min-width: 0;
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .head {
+    position: static;
+  }
+}
+
+.title em {
+  color: var(--accent);
+}
+
+/* Fainter dab at dusk keeps the number at 6:1 */
+:root[data-theme='dark'] .index {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3Cpath d='M6 16C4 8 16 3 30 4s26 2 25 11-12 12-27 12S8 24 6 16z' fill='%23c9a27e' fill-opacity='.22'/%3E%3C/svg%3E");
+}

@@ -1,0 +1,199 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 7rem;
+  overflow: hidden;
+}
+
+.stage {
+  position: relative;
+}
+
+.eyebrow {
+  margin-bottom: clamp(1rem, 2.5vw, 2rem);
+}
+
+.name {
+  font-size: var(--step-hero);
+  line-height: 0.88;
+  letter-spacing: -0.025em;
+  display: flex;
+  flex-direction: column;
+}
+
+.first,
+.last {
+  display: block;
+  width: fit-content;
+  padding-bottom: 0.08em; /* room for descenders under background-clip */
+  /* Slow mocha → espresso shimmer; the lightest stop is 6.2:1 on cream (large text needs 3:1). */
+  background: linear-gradient(100deg, var(--espresso) 0%, var(--mocha) 35%, #7d4f30 55%, var(--mocha) 75%, var(--espresso) 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 24s ease-in-out infinite alternate;
+}
+
+.last {
+  font-style: italic;
+  margin-left: clamp(2.5rem, 14vw, 13rem);
+}
+
+:root[data-theme='dark'] .first,
+:root[data-theme='dark'] .last {
+  background-image: linear-gradient(100deg, #eadbc6 0%, #d2b48f 40%, #e8d3b8 60%, #eadbc6 100%);
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+.lower {
+  position: relative;
+  z-index: 3;
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.intro {
+  max-width: 34rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.role {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  color: var(--text);
+}
+
+.role em {
+  color: var(--accent);
+}
+
+.blurb {
+  color: var(--text-muted);
+  max-width: 34rem;
+}
+
+
+@media (max-width: 640px) {
+  .hero {
+    justify-content: center;
+    padding-block: 5.5rem 7rem;
+  }
+  /* Let the name fill the phone width: it is the whole hero here */
+  .name {
+    font-size: clamp(3.4rem, 21vw, 7rem);
+    line-height: 0.9;
+  }
+  .last {
+    margin-left: 12vw;
+  }
+  .lower {
+    margin-top: 2.25rem;
+  }
+}
+
+.nameWrap {
+  position: relative;
+  z-index: 1;
+}
+
+/* Scroll cue: a thin line that keeps drawing downward */
+.cue {
+  position: absolute;
+  left: 50%;
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+  translate: -50% 0;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.cueLine {
+  position: relative;
+  width: 1px;
+  height: 2.75rem;
+  overflow: hidden;
+  background: var(--hairline);
+}
+
+.cueLine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--warm);
+  animation: cue 2.4s var(--ease-out) infinite;
+}
+
+@keyframes cue {
+  from {
+    translate: 0 -100%;
+  }
+  to {
+    translate: 0 100%;
+  }
+}
+
+@media (max-height: 640px) {
+  .cue {
+    display: none;
+  }
+}
+
+/* The studio illustration: below the intro on smaller screens, beside the name on wide ones */
+.studio {
+  position: relative;
+  z-index: 3;
+  width: min(30rem, calc(100% - 2 * var(--gutter)));
+  margin: clamp(2rem, 6vw, 3rem) auto 0;
+}
+
+/*
+ * Wide screens: two columns. The text column reserves room for the
+ * illustration, and the name is sized to its own column (container query
+ * units), so the two can never overlap at any width.
+ */
+@media (min-width: 1100px) {
+  .hero {
+    --art-w: min(34vw, 29rem);
+    --art-gap: clamp(2rem, 3.5vw, 3.5rem);
+  }
+  .hero .nameWrap,
+  .hero .lower {
+    padding-right: calc(var(--gutter) + var(--art-w) + var(--art-gap));
+  }
+  .nameWrap {
+    container-type: inline-size;
+  }
+  .name {
+    /* widest line is "Murthy" plus its indent: about 3.8em */
+    font-size: min(var(--step-hero), 26cqi);
+  }
+  .last {
+    margin-left: 1.1em;
+  }
+  .studio {
+    position: absolute;
+    top: 50%;
+    right: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter)));
+    width: var(--art-w);
+    margin: 0;
+    translate: 0 -46%;
+  }
+}

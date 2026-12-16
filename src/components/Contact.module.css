@@ -1,0 +1,116 @@
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.9rem;
+  padding: 0.7rem 1.25rem;
+  border: 1px solid var(--cappuccino);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: var(--step--1);
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 300ms ease, border-color 300ms ease, color 300ms ease, scale 200ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .button:hover {
+    background: var(--wash);
+    border-color: var(--caramel);
+  }
+}
+
+.button:active {
+  scale: 0.97;
+}
+
+.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+.primary:hover {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: var(--bg);
+}
+
+:root[data-theme='dark'] .primary:hover {
+  color: var(--espresso);
+}
+
+.button svg,
+.link svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Fixed width so swapping labels doesn't shift the layout */
+.copyLabel {
+  display: inline-grid;
+  min-width: 5.6rem;
+  justify-items: center;
+}
+
+.copied {
+  color: var(--accent);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.7rem 0.5rem;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: var(--step--1);
+  letter-spacing: 0.03em;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.email {
+  margin-top: 1.5rem;
+  color: var(--text-muted);
+  font-size: var(--step--1);
+}
+
+/* Phones: full-width, thumb-sized actions */
+@media (max-width: 520px) {
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .primary {
+    grid-column: 1 / -1;
+  }
+  .button {
+    justify-content: center;
+    min-height: 3.25rem;
+  }
+  .link {
+    justify-content: center;
+    min-height: 3.25rem;
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+  }
+}

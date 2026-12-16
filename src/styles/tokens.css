@@ -1,0 +1,98 @@
+/* ---------- Fonts (self-hosted, latin subset) ---------- */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/instrument-serif-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/instrument-serif-latin-400-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/manrope-latin-wght-normal.woff2') format('woff2');
+}
+
+/* ---------- Design tokens ---------- */
+:root {
+  /* palette: coffee, from milk foam to espresso */
+  --cream: #f8f2e9;      /* milk foam: page background */
+  --cream-deep: #efe4d4;
+  --latte: #eadbc6;
+  --cappuccino: #d2b48f;
+  --caramel: #a97b50;
+  --mocha: #6b4228;      /* 7.8:1 on cream: links, accents, buttons */
+  --espresso: #3e2617;   /* 12.6:1 */
+  --ink: #2b1e16;        /* coffee bean: body text, 14.5:1 */
+  --ink-soft: #66524a;   /* 6.6:1: captions, meta */
+  --cocoa: #8a5225;      /* toffee: warm accent, 5.7:1 */
+  --tan: #c9a27e;
+  --wood: #a0714f;
+  --wood-dark: #7a5238;
+  --lamp-light: #ffd98f;
+
+  /* semantic */
+  --bg: var(--cream);
+  --surface: var(--cream-deep);
+  --text: var(--ink);
+  --text-muted: var(--ink-soft);
+  --accent: var(--mocha);
+  --accent-strong: var(--espresso);
+  --warm: var(--cocoa);
+  --hairline: color-mix(in srgb, var(--ink) 14%, transparent);
+  --wash: color-mix(in srgb, var(--latte) 70%, transparent);
+  --focus: var(--mocha);
+  --wave-blend: multiply;
+  --wave-strength: 1;
+  --grain-opacity: 0.06;
+  --shadow-soft: 0 18px 40px -24px rgba(62, 38, 23, 0.35);
+
+  /* type */
+  --font-display: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-body: 'Manrope', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --step--1: clamp(0.8rem, 0.78rem + 0.1vw, 0.86rem);
+  --step-0: clamp(0.95rem, 0.92rem + 0.15vw, 1.03rem);
+  --step-1: clamp(1.15rem, 1.08rem + 0.35vw, 1.35rem);
+  --step-3: clamp(2.2rem, 1.7rem + 2.4vw, 3.6rem);
+  --step-hero: clamp(3.6rem, 1.2rem + 11vw, 11.5rem);
+
+  /* space & shape */
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --max: 72rem;
+  --radius: 8px;
+  --radius-sm: 6px;
+  --radius-pill: 999px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 600ms;
+
+  color-scheme: light;
+}
+
+/* Dark roast: coffee-bean background, latte text and accents */
+:root[data-theme='dark'] {
+  --bg: #1f1611;
+  --surface: #2b2019;
+  --text: #f3e9dd;        /* 14.8:1 on bg */
+  --text-muted: #cbb8a4;  /* 9.3:1 */
+  --accent: #dfbf98;      /* 10.2:1 */
+  --accent-strong: #f0dec6;
+  --warm: #e3b47c;        /* 9.4:1 */
+  --hairline: color-mix(in srgb, #f3e9dd 14%, transparent);
+  --wash: color-mix(in srgb, #6b4228 40%, transparent);
+  --focus: #dfbf98;
+  --wave-blend: screen;
+  --wave-strength: 0.26;
+  --grain-opacity: 0.05;
+  --shadow-soft: 0 18px 40px -24px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}

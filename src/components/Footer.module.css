@@ -1,0 +1,14 @@
+.footer {
+  padding-bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 4.5rem); /* room for the chat button */
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-top: 1.25rem;
+  color: var(--text-muted);
+  font-size: var(--step--1);
+  letter-spacing: 0.02em;
+}
