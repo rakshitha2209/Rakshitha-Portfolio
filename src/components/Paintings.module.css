@@ -7,7 +7,7 @@
 
 .brush path {
   fill: none;
-  stroke: var(--tan);
+  stroke: var(--haze);
   stroke-width: 5;
   stroke-linecap: round;
   opacity: 0.75;
@@ -83,30 +83,30 @@
 /* ---------- front: a cover in the site palette ---------- */
 .front {
   background:
-    radial-gradient(120% 70% at 15% 12%, color-mix(in srgb, var(--latte) 90%, transparent), transparent 60%),
-    radial-gradient(90% 60% at 90% 95%, color-mix(in srgb, var(--caramel) 45%, transparent), transparent 70%),
-    linear-gradient(160deg, var(--cream-deep), var(--cappuccino));
+    radial-gradient(120% 70% at 15% 12%, color-mix(in srgb, var(--mist) 90%, transparent), transparent 60%),
+    radial-gradient(90% 60% at 90% 95%, color-mix(in srgb, var(--periwinkle) 45%, transparent), transparent 70%),
+    linear-gradient(160deg, var(--paper-deep), var(--lilac));
 }
 
 .front[data-cover="1"] {
   background:
-    radial-gradient(90% 80% at 85% 15%, color-mix(in srgb, var(--latte) 90%, transparent), transparent 60%),
-    radial-gradient(100% 60% at 10% 100%, color-mix(in srgb, var(--mocha) 30%, transparent), transparent 70%),
-    linear-gradient(200deg, var(--cream-deep), var(--cappuccino));
+    radial-gradient(90% 80% at 85% 15%, color-mix(in srgb, var(--mist) 90%, transparent), transparent 60%),
+    radial-gradient(100% 60% at 10% 100%, color-mix(in srgb, var(--indigo) 30%, transparent), transparent 70%),
+    linear-gradient(200deg, var(--paper-deep), var(--lilac));
 }
 
 .front[data-cover="2"] {
   background:
-    radial-gradient(70% 60% at 50% 30%, color-mix(in srgb, var(--latte) 95%, transparent), transparent 70%),
-    radial-gradient(120% 50% at 50% 110%, color-mix(in srgb, var(--caramel) 50%, transparent), transparent 70%),
-    linear-gradient(180deg, var(--cream-deep), var(--cappuccino));
+    radial-gradient(70% 60% at 50% 30%, color-mix(in srgb, var(--mist) 95%, transparent), transparent 70%),
+    radial-gradient(120% 50% at 50% 110%, color-mix(in srgb, var(--periwinkle) 50%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--paper-deep), var(--lilac));
 }
 
 :root[data-theme="dark"] .front {
   background:
-    radial-gradient(120% 70% at 15% 12%, color-mix(in srgb, var(--mocha) 55%, transparent), transparent 60%),
-    radial-gradient(90% 60% at 90% 95%, color-mix(in srgb, var(--caramel) 25%, transparent), transparent 70%),
-    linear-gradient(160deg, #2b2019, #3e2617);
+    radial-gradient(120% 70% at 15% 12%, color-mix(in srgb, var(--indigo) 55%, transparent), transparent 60%),
+    radial-gradient(90% 60% at 90% 95%, color-mix(in srgb, var(--periwinkle) 25%, transparent), transparent 70%),
+    linear-gradient(160deg, #1c1c3c, #26256b);
 }
 
 /* cover image, then paper grain, then a soft veil so the label reads clearly */
@@ -134,7 +134,7 @@
 }
 
 .front::after {
-  background: radial-gradient(75% 42% at 50% 50%, color-mix(in srgb, var(--cream) 82%, transparent), color-mix(in srgb, var(--cream) 0%, transparent));
+  background: radial-gradient(75% 42% at 50% 50%, color-mix(in srgb, var(--paper) 82%, transparent), color-mix(in srgb, var(--paper) 0%, transparent));
 }
 
 :root[data-theme="dark"] .coverImg {
@@ -142,7 +142,7 @@
 }
 
 :root[data-theme="dark"] .front::after {
-  background: radial-gradient(75% 42% at 50% 50%, color-mix(in srgb, #1f1611 78%, transparent), transparent);
+  background: radial-gradient(75% 42% at 50% 50%, color-mix(in srgb, #13132b 78%, transparent), transparent);
 }
 
 .cover {
@@ -349,7 +349,7 @@
     width: 0.4rem;
     height: 0.4rem;
     border-radius: var(--radius-pill);
-    background: var(--cappuccino);
+    background: var(--lilac);
     transition: width 400ms var(--ease-out), background-color 300ms ease;
   }
   .dots span[data-on] {

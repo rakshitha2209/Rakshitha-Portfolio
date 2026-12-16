@@ -23,37 +23,37 @@
 
 /* ---------- Design tokens ---------- */
 :root {
-  /* palette: coffee, from milk foam to espresso */
-  --cream: #f8f2e9;      /* milk foam: page background */
-  --cream-deep: #efe4d4;
-  --latte: #eadbc6;
-  --cappuccino: #d2b48f;
-  --caramel: #a97b50;
-  --mocha: #6b4228;      /* 7.8:1 on cream: links, accents, buttons */
-  --espresso: #3e2617;   /* 12.6:1 */
-  --ink: #2b1e16;        /* coffee bean: body text, 14.5:1 */
-  --ink-soft: #66524a;   /* 6.6:1: captions, meta */
-  --cocoa: #8a5225;      /* toffee: warm accent, 5.7:1 */
-  --tan: #c9a27e;
+  /* palette: periwinkle, from morning mist to midnight */
+  --paper: #f6f6fc;      /* page background */
+  --paper-deep: #ececf8;
+  --mist: #dfe0f5;
+  --lilac: #bcbef0;
+  --periwinkle: #7f83dc; /* decorative only */
+  --indigo: #4a4ab8;     /* 6.5:1 on paper: links, accents, buttons */
+  --midnight: #26256b;   /* 12.4:1 */
+  --ink: #16152e;        /* body text, ~16:1 */
+  --ink-soft: #55546f;   /* 6.8:1: captions, meta */
+  --violet: #6d3fc0;     /* hued accent, 6.1:1 */
+  --haze: #a9abe0;
   --wood: #a0714f;
   --wood-dark: #7a5238;
   --lamp-light: #ffd98f;
 
   /* semantic */
-  --bg: var(--cream);
-  --surface: var(--cream-deep);
+  --bg: var(--paper);
+  --surface: var(--paper-deep);
   --text: var(--ink);
   --text-muted: var(--ink-soft);
-  --accent: var(--mocha);
-  --accent-strong: var(--espresso);
-  --warm: var(--cocoa);
+  --accent: var(--indigo);
+  --accent-strong: var(--midnight);
+  --warm: var(--violet);
   --hairline: color-mix(in srgb, var(--ink) 14%, transparent);
-  --wash: color-mix(in srgb, var(--latte) 70%, transparent);
-  --focus: var(--mocha);
+  --wash: color-mix(in srgb, var(--mist) 70%, transparent);
+  --focus: var(--indigo);
   --wave-blend: multiply;
   --wave-strength: 1;
   --grain-opacity: 0.06;
-  --shadow-soft: 0 18px 40px -24px rgba(62, 38, 23, 0.35);
+  --shadow-soft: 0 18px 40px -24px rgba(38, 37, 107, 0.3);
 
   /* type */
   --font-display: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
@@ -78,18 +78,18 @@
   color-scheme: light;
 }
 
-/* Dark roast: coffee-bean background, latte text and accents */
+/* Night: deep indigo background, periwinkle text and accents */
 :root[data-theme='dark'] {
-  --bg: #1f1611;
-  --surface: #2b2019;
-  --text: #f3e9dd;        /* 14.8:1 on bg */
-  --text-muted: #cbb8a4;  /* 9.3:1 */
-  --accent: #dfbf98;      /* 10.2:1 */
-  --accent-strong: #f0dec6;
-  --warm: #e3b47c;        /* 9.4:1 */
-  --hairline: color-mix(in srgb, #f3e9dd 14%, transparent);
-  --wash: color-mix(in srgb, #6b4228 40%, transparent);
-  --focus: #dfbf98;
+  --bg: #13132b;
+  --surface: #1c1c3c;
+  --text: #eeeefc;        /* ~16:1 on bg */
+  --text-muted: #b6b6da;  /* 9.2:1 */
+  --accent: #aeb1ff;      /* 9.1:1 */
+  --accent-strong: #d9daff;
+  --warm: #c9a8ff;        /* 9.1:1 */
+  --hairline: color-mix(in srgb, #eeeefc 14%, transparent);
+  --wash: color-mix(in srgb, #4a4ab8 40%, transparent);
+  --focus: #aeb1ff;
   --wave-blend: screen;
   --wave-strength: 0.26;
   --grain-opacity: 0.05;

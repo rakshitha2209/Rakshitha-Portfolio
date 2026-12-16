@@ -78,7 +78,7 @@
 
 .ctrl:hover {
   background: var(--wash);
-  border-color: var(--cappuccino);
+  border-color: var(--lilac);
 }
 
 .ctrl:focus-visible {

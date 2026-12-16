@@ -7,7 +7,7 @@
   position: relative;
   border-radius: var(--radius-sm);
   overflow: hidden;
-  background: #fbf7f0;
+  background: #fcfcff;
   box-shadow: var(--shadow-soft), 0 0 0 1px var(--hairline);
 }
 
@@ -37,7 +37,7 @@
   font-family: var(--font-display);
   font-style: italic;
   font-size: var(--step-1);
-  color: #6f5f55;
+  color: #5b5a75;
 }
 
 /* ---------- toolbar ---------- */
@@ -119,7 +119,7 @@
 }
 
 :root[data-theme='dark'] .pill:has(input:checked) {
-  color: var(--espresso);
+  color: var(--midnight);
 }
 
 .size {
@@ -156,7 +156,7 @@
   gap: 0.4rem;
   min-height: 2.25rem;
   padding: 0.25rem 0.9rem;
-  border: 1px solid var(--cappuccino);
+  border: 1px solid var(--lilac);
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--accent);
@@ -188,7 +188,7 @@
 }
 
 :root[data-theme='dark'] .save {
-  color: var(--espresso);
+  color: var(--midnight);
 }
 
 .save svg {

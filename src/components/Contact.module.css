@@ -11,7 +11,7 @@
   gap: 0.55rem;
   min-height: 2.9rem;
   padding: 0.7rem 1.25rem;
-  border: 1px solid var(--cappuccino);
+  border: 1px solid var(--lilac);
   border-radius: var(--radius);
   background: transparent;
   color: var(--accent);
@@ -26,7 +26,7 @@
 @media (hover: hover) {
   .button:hover {
     background: var(--wash);
-    border-color: var(--caramel);
+    border-color: var(--periwinkle);
   }
 }
 
@@ -47,7 +47,7 @@
 }
 
 :root[data-theme='dark'] .primary:hover {
-  color: var(--espresso);
+  color: var(--midnight);
 }
 
 .button svg,

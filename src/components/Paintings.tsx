@@ -33,7 +33,7 @@ function useInert<T extends HTMLElement>(inert: boolean) {
 }
 
 /**
- * A card that starts face-down with a coffee-toned cover (so the wall matches the site),
+ * A card that starts face-down with a periwinkle-toned cover (so the wall matches the site),
  * and flips over to reveal the painting. Nothing is remembered: every visit starts face-down.
  */
 const Frame = forwardRef<HTMLButtonElement, FrameProps>(function Frame({ painting, index, onOpen }, ref) {

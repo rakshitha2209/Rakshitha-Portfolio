@@ -9,15 +9,15 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   background:
-    radial-gradient(120% 60% at 100% 0%, color-mix(in srgb, var(--latte) 85%, transparent), transparent 60%),
-    radial-gradient(90% 50% at 0% 100%, color-mix(in srgb, var(--cappuccino) 45%, transparent), transparent 70%),
+    radial-gradient(120% 60% at 100% 0%, color-mix(in srgb, var(--mist) 85%, transparent), transparent 60%),
+    radial-gradient(90% 50% at 0% 100%, color-mix(in srgb, var(--lilac) 45%, transparent), transparent 70%),
     var(--bg);
 }
 
 :root[data-theme='dark'] .sheet {
   background:
-    radial-gradient(120% 60% at 100% 0%, color-mix(in srgb, var(--mocha) 45%, transparent), transparent 60%),
-    radial-gradient(90% 50% at 0% 100%, color-mix(in srgb, var(--espresso) 60%, transparent), transparent 70%),
+    radial-gradient(120% 60% at 100% 0%, color-mix(in srgb, var(--indigo) 45%, transparent), transparent 60%),
+    radial-gradient(90% 50% at 0% 100%, color-mix(in srgb, var(--midnight) 60%, transparent), transparent 70%),
     var(--bg);
 }
 
@@ -166,7 +166,7 @@
 }
 
 .pill[aria-pressed='true'] {
-  border-color: var(--cappuccino);
+  border-color: var(--lilac);
   background: var(--wash);
 }
 

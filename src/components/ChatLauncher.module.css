@@ -20,15 +20,15 @@
   letter-spacing: 0.03em;
   cursor: pointer;
   box-shadow:
-    0 0 0 4px color-mix(in srgb, var(--latte) 60%, transparent),
+    0 0 0 4px color-mix(in srgb, var(--mist) 60%, transparent),
     0 14px 30px -14px rgba(62, 38, 23, 0.55);
   transition: background-color 250ms ease, scale 200ms var(--ease-out), box-shadow 300ms ease;
 }
 
 :root[data-theme='dark'] .launcher {
-  color: var(--espresso);
+  color: var(--midnight);
   box-shadow:
-    0 0 0 4px color-mix(in srgb, var(--mocha) 45%, transparent),
+    0 0 0 4px color-mix(in srgb, var(--indigo) 45%, transparent),
     0 14px 30px -14px rgba(0, 0, 0, 0.7);
 }
 

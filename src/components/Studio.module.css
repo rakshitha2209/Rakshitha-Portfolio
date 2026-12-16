@@ -2,12 +2,12 @@
   position: relative;
   width: 100%;
   /* illustration palette (light) */
-  --st-blob: color-mix(in srgb, var(--latte) 70%, var(--cream));
+  --st-blob: color-mix(in srgb, var(--mist) 70%, var(--paper));
   --st-sky: #dfe9f2;
   --st-frame: var(--wood);
   --st-wood: var(--wood);
   --st-wood-dark: var(--wood-dark);
-  --st-rug: color-mix(in srgb, var(--cappuccino) 55%, transparent);
+  --st-rug: color-mix(in srgb, var(--lilac) 55%, transparent);
   --st-skin: #d6a283;
   --st-skin-shade: #bf8a6c;
   --st-hair: #161113;
@@ -15,31 +15,31 @@
   --st-gold: #e8b631;
   --st-sweater: #8e1b22;
   --st-sweater-shade: #6c141a;
-  --st-pants: #3a2f2b;
+  --st-pants: #2a2940;
   --st-shoe: #5a3a2a;
   --st-bolt: #f0c75e;
   --st-pot: #b4795a;
   --st-pot-rim: #9c6448;
-  --st-mug: var(--mocha);
-  --st-lamp: #5a4236;
+  --st-mug: var(--indigo);
+  --st-lamp: #3d3c78;
   --st-bulb: #efe6d6;
-  --st-palette: #ecdcc6;
+  --st-palette: #e6e6f6;
 }
 
 :root[data-theme='dark'] .wrap {
-  --st-blob: color-mix(in srgb, var(--mocha) 32%, #1f1611);
-  --st-sky: #2a1f1a;
+  --st-blob: color-mix(in srgb, var(--indigo) 32%, #13132b);
+  --st-sky: #1e1e40;
   --st-frame: #7a5238;
   --st-wood: #8a5e42;
   --st-wood-dark: #64412f;
-  --st-rug: color-mix(in srgb, var(--mocha) 45%, transparent);
+  --st-rug: color-mix(in srgb, var(--indigo) 45%, transparent);
   --st-skin: #c99577;
   --st-skin-shade: #ad7c60;
   --st-sweater: #8a1d24;
   --st-sweater-shade: #66151b;
-  --st-lamp: #c4ab92;
+  --st-lamp: #b9b8dc;
   --st-bulb: #ffe7a8;
-  --st-palette: #dccbb3;
+  --st-palette: #cfd0ea;
 }
 
 .art {
@@ -179,7 +179,7 @@
 
 .fresh {
   fill: none;
-  stroke: var(--mocha);
+  stroke: var(--indigo);
   stroke-width: 4;
   stroke-linecap: round;
   stroke-dasharray: 80;
@@ -238,7 +238,7 @@
   gap: 0.45rem;
   min-height: 2.5rem;
   padding: 0.35rem 0.95rem 0.35rem 0.75rem;
-  border: 1px solid color-mix(in srgb, var(--tan) 70%, transparent);
+  border: 1px solid color-mix(in srgb, var(--haze) 70%, transparent);
   border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--bg) 70%, transparent);
   color: var(--warm);
@@ -264,13 +264,13 @@
 
 @media (hover: hover) {
   .mic:hover {
-    background: color-mix(in srgb, var(--tan) 18%, transparent);
+    background: color-mix(in srgb, var(--haze) 18%, transparent);
   }
 }
 
 .mic[aria-pressed='true'] {
   border-color: var(--warm);
-  background: color-mix(in srgb, var(--tan) 22%, transparent);
+  background: color-mix(in srgb, var(--haze) 22%, transparent);
 }
 
 /* a soft "recording" pulse while listening */

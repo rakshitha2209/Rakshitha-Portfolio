@@ -68,7 +68,7 @@ svg {
 }
 
 ::selection {
-  background: var(--cappuccino);
+  background: var(--lilac);
   color: var(--ink);
 }
 

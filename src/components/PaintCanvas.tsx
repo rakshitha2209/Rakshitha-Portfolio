@@ -2,16 +2,16 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import styles from './PaintCanvas.module.css';
 
 /* ---------- palette & brushes ---------- */
-const PAPER = '#fbf7f0';
+const PAPER = '#fcfcff';
 const COLOURS = [
-  { name: 'Espresso', value: '#3e2617' },
-  { name: 'Mocha', value: '#6b4228' },
-  { name: 'Caramel', value: '#a97b50' },
-  { name: 'Cappuccino', value: '#d2b48f' },
-  { name: 'Cinnamon', value: '#b5653a' },
+  { name: 'Midnight', value: '#26256b' },
+  { name: 'Indigo', value: '#4a4ab8' },
+  { name: 'Periwinkle', value: '#7f83dc' },
+  { name: 'Lilac', value: '#bcbef0' },
+  { name: 'Coral', value: '#e0706a' },
   { name: 'Sage', value: '#7d9b76' },
   { name: 'Gold', value: '#e8b631' },
-  { name: 'Ink', value: '#2b1e16' },
+  { name: 'Ink', value: '#16152e' },
 ];
 const BRUSHES = [
   { id: 'paint', label: 'Paint', alpha: 0.92, scale: 1 },
@@ -110,7 +110,7 @@ export default function PaintCanvas() {
     const k = cursor.current;
     if (k.show) {
       c.save();
-      c.strokeStyle = '#6b4228';
+      c.strokeStyle = '#4a4ab8';
       c.lineWidth = 3;
       c.setLineDash([6, 6]);
       c.beginPath();

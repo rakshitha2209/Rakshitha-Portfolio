@@ -179,7 +179,7 @@ export function reply(raw: string, ctx: BotContext): BotReply {
   if (has(s, /\b(dog|puppy|pup|doggo|golden retriever|retriever|pet)\b/)) {
     return { text: "That's the pixel golden retriever napping under my desk in the illustration up top. It sleeps by day and wakes up when the lamp goes on. Try saying Lumos, or just give it a pat.", actions: [go('about', 'Go say hi')] };
   }
-  if (has(s, /\b(favou?rite colou?r|colou?r)\b/)) return { text: 'Look around this site: anything from a milky latte to a dark espresso.' };
+  if (has(s, /\b(favou?rite colou?r|colou?r)\b/)) return { text: 'Look around this site: periwinkle by day, deep indigo by night. Very calm, a little dreamy.' };
 
   if (has(s, /\b(paint(s|ing|ings|er)?|art(ist|work)?|canvas|watercolou?r|gouache|acrylic|hobb(y|ies)|free time|outside work)\b/)) {
     const media = [...new Set(paintings.map((p) => p.medium.split(' on ')[0].toLowerCase()))];

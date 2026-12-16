@@ -16,7 +16,7 @@ function subscribe(cb: () => void) {
 
 export function setTheme(next: Theme) {
   document.documentElement.dataset.theme = next;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#1f1611' : '#f8f2e9');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#13132b' : '#f6f6fc');
   try {
     localStorage.setItem(KEY, next);
   } catch {

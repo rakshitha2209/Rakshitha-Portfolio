@@ -31,10 +31,10 @@ type Layer = {
 };
 
 const LAYERS: Layer[] = [
-  { stops: ['var(--cappuccino)', 'var(--latte)'], opacity: 0.4, base: 170, amp: [34, 10], freq: [1, 3], thick: [120, 36], phase: 0.4, drift: 40, bob: 14, parallax: -20 },
-  { stops: ['var(--caramel)', 'var(--latte)'], opacity: 0.3, base: 225, amp: [30, 10], freq: [2, 3], thick: [90, 30], phase: 2.1, drift: 31, bob: 11, parallax: -45, reverse: true },
-  { stops: ['var(--caramel)', 'var(--cappuccino)'], opacity: 0.26, base: 190, amp: [34, 9], freq: [1, 4], thick: [56, 22], phase: 4.2, drift: 26, bob: 9, parallax: -75, front: true },
-  { stops: ['var(--cappuccino)', 'var(--caramel)'], opacity: 0.2, base: 262, amp: [24, 8], freq: [2, 5], thick: [34, 14], phase: 1.2, drift: 35, bob: 12, parallax: -110, front: true, reverse: true },
+  { stops: ['var(--lilac)', 'var(--mist)'], opacity: 0.4, base: 170, amp: [34, 10], freq: [1, 3], thick: [120, 36], phase: 0.4, drift: 40, bob: 14, parallax: -20 },
+  { stops: ['var(--periwinkle)', 'var(--mist)'], opacity: 0.3, base: 225, amp: [30, 10], freq: [2, 3], thick: [90, 30], phase: 2.1, drift: 31, bob: 11, parallax: -45, reverse: true },
+  { stops: ['var(--periwinkle)', 'var(--lilac)'], opacity: 0.26, base: 190, amp: [34, 9], freq: [1, 4], thick: [56, 22], phase: 4.2, drift: 26, bob: 9, parallax: -75, front: true },
+  { stops: ['var(--lilac)', 'var(--periwinkle)'], opacity: 0.2, base: 262, amp: [24, 8], freq: [2, 5], thick: [34, 14], phase: 1.2, drift: 35, bob: 12, parallax: -110, front: true, reverse: true },
 ];
 
 function ribbonPath({ base, amp, freq, thick, phase }: Layer): string {

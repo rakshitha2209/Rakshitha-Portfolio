@@ -48,7 +48,7 @@ function Editor() {
           </g>
         );
       })}
-      <rect className={styles.cursor} x="178" y={222 + 6 * 5.6 - 0.6} width="1.2" height="3.2" fill="#eadbc6" />
+      <rect className={styles.cursor} x="178" y={222 + 6 * 5.6 - 0.6} width="1.2" height="3.2" fill="#dfe0f5" />
       {/* status bar */}
       <rect x="123" y="281" width="118" height="4" fill="#7a5fc0" />
     </g>
@@ -124,10 +124,10 @@ export function Studio() {
 
         {/* small framed painting on the wall */}
         <rect x="232" y="80" width="64" height="48" rx="2" className={styles.wood} />
-        <rect x="237" y="85" width="54" height="38" fill="#f6efe3" />
-        <path d="M237 112c10-8 18-8 27-2s18 4 27-4v17h-54z" fill="#d2b48f" />
-        <path d="M237 117c12-6 20-4 28 0s16 2 26-4v10h-54z" fill="#a97b50" />
-        <circle cx="276" cy="97" r="5" fill="#e3b27c" />
+        <rect x="237" y="85" width="54" height="38" fill="#eceefb" />
+        <path d="M237 112c10-8 18-8 27-2s18 4 27-4v17h-54z" fill="#b9bbec" />
+        <path d="M237 117c12-6 20-4 28 0s16 2 26-4v10h-54z" fill="#7f83dc" />
+        <circle cx="276" cy="97" r="5" fill="#f2c66d" />
 
         {/* rug + desk */}
         <ellipse className={styles.rug} cx="400" cy="448" rx="170" ry="13" />
@@ -206,9 +206,9 @@ export function Studio() {
         {/* back arm with palette */}
         <path d="M370 250c-8 30 2 50 34 54" fill="none" className={styles.sweaterShadeStroke} strokeWidth="17" strokeLinecap="round" />
         <path d="M402 296c8-12 38-12 46-2 6 10-4 20-18 16-6 6-26 2-28-14z" className={styles.palette} />
-        <circle cx="414" cy="292" r="3.6" fill="#6b4228" />
-        <circle cx="425" cy="289" r="3.4" fill="#d2b48f" />
-        <circle cx="436" cy="292" r="3.2" fill="#c9a27e" />
+        <circle cx="414" cy="292" r="3.6" fill="#4a4ab8" />
+        <circle cx="425" cy="289" r="3.4" fill="#b9bbec" />
+        <circle cx="436" cy="292" r="3.2" fill="#a3a6e6" />
         <circle cx="440" cy="301" r="3" fill="#7d9b76" />
         <circle cx="399" cy="303.5" r="8.5" className={styles.gold} />
         <circle cx="408" cy="304" r="7.5" className={styles.skin} />
@@ -218,7 +218,7 @@ export function Studio() {
           <path d="M398 244l34 22 26-34" fill="none" className={styles.sweaterStroke} strokeWidth="17" strokeLinecap="round" strokeLinejoin="round" />
           <path d="M452 242l38-46" className={styles.woodStroke} strokeWidth="3.5" strokeLinecap="round" />
           <path d="M484 203l6-7" stroke="#cfc7da" strokeWidth="4.5" strokeLinecap="round" />
-          <path d="M490 196q4-6 3-9-6 2-7 7z" fill="#6b4228" />
+          <path d="M490 196q4-6 3-9-6 2-7 7z" fill="#4a4ab8" />
           <circle cx="455" cy="236" r="8.5" className={styles.gold} />
           <circle cx="461" cy="228" r="8" className={styles.skin} />
         </g>
@@ -251,23 +251,23 @@ export function Studio() {
         {/* ---------- easel ---------- */}
         <path d="M528 132l2 314" className={styles.woodDarkStroke} strokeWidth="5" strokeLinecap="round" />
         <path d="M528 132l-42 310M528 132l44 310" className={styles.woodStroke} strokeWidth="6" strokeLinecap="round" />
-        <rect x="488" y="150" width="92" height="116" rx="2" fill="#fbf7f0" stroke="#e2d6c4" strokeWidth="2" />
+        <rect x="488" y="150" width="92" height="116" rx="2" fill="#fcfcff" stroke="#d6d8ef" strokeWidth="2" />
         <g clipPath="url(#st-canvas)">
-          <rect x="488" y="150" width="92" height="116" fill="#f1e6d6" />
-          <circle cx="556" cy="180" r="11" fill="#e3b27c" />
-          <path d="M488 222c18-14 30-14 46-4s30 6 46-6v54h-92z" fill="#d2b48f" />
-          <path d="M488 240c16-8 30-6 44 2s28 6 48-4v28h-92z" fill="#a97b50" />
-          <path d="M488 254c20-6 34-2 48 4s26 2 44-4v12h-92z" fill="#7a4e35" opacity="0.75" />
+          <rect x="488" y="150" width="92" height="116" fill="#e4e6f8" />
+          <circle cx="556" cy="180" r="11" fill="#f2c66d" />
+          <path d="M488 222c18-14 30-14 46-4s30 6 46-6v54h-92z" fill="#b9bbec" />
+          <path d="M488 240c16-8 30-6 44 2s28 6 48-4v28h-92z" fill="#7f83dc" />
+          <path d="M488 254c20-6 34-2 48 4s26 2 44-4v12h-92z" fill="#4a4ab8" opacity="0.75" />
           <path className={styles.fresh} d="M494 198c12-8 22 2 34-4s20-4 30 0" />
         </g>
         <rect x="480" y="266" width="108" height="7" rx="2" className={styles.woodDark} />
 
         {/* floating paint specks */}
         <g className={styles.specks}>
-          <circle cx="210" cy="40" r="5" fill="#d2b48f" />
-          <circle cx="560" cy="110" r="4" fill="#c9a27e" />
-          <circle cx="40" cy="250" r="3.5" fill="#a97b50" />
-          <circle cx="470" cy="60" r="3" fill="#7a4e35" opacity="0.6" />
+          <circle cx="210" cy="40" r="5" fill="#b9bbec" />
+          <circle cx="560" cy="110" r="4" fill="#a3a6e6" />
+          <circle cx="40" cy="250" r="3.5" fill="#7f83dc" />
+          <circle cx="470" cy="60" r="3" fill="#4a4ab8" opacity="0.6" />
         </g>
       </svg>
 

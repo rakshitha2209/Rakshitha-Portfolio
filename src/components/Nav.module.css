@@ -89,7 +89,7 @@
 
 .kbd:hover {
   color: var(--accent);
-  border-color: var(--cappuccino);
+  border-color: var(--lilac);
   background: var(--wash);
 }
 
@@ -106,7 +106,7 @@
   right: 0;
   bottom: -1px;
   height: 2px;
-  background: linear-gradient(90deg, var(--tan), var(--cappuccino) 35%, var(--caramel) 65%, var(--accent));
+  background: linear-gradient(90deg, var(--haze), var(--lilac) 35%, var(--periwinkle) 65%, var(--accent));
   transform-origin: left;
   opacity: 0;
   transition: opacity 400ms ease;
@@ -163,7 +163,7 @@
 
 @media (hover: hover) {
   .menuBtn:hover {
-    border-color: var(--cappuccino);
+    border-color: var(--lilac);
     background: var(--wash);
   }
   .menuBtn:hover .burger span:last-child {

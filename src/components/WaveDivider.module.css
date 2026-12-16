@@ -18,7 +18,7 @@
   max-width: none;
   height: 100%;
   fill: none;
-  stroke: var(--caramel);
+  stroke: var(--periwinkle);
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
   opacity: 0.55;
@@ -30,7 +30,7 @@
 }
 
 .second {
-  stroke: var(--cappuccino);
+  stroke: var(--lilac);
   opacity: 0.7;
   animation-direction: reverse;
 }

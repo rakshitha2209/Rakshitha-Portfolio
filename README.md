@@ -5,7 +5,7 @@
 
 Hi, I'm Rakshitha. 👋 By day I build accessible, fast web interfaces with React, TypeScript and Angular, and I've been doing it for 4.5+ years across healthcare, edtech and industrial automation. By night I'm either painting, planning my next escape to the mountains, or both. I believe good interfaces and good paintings come down to the same thing: care for detail, colour, and how things *feel*.
 
-This repo is my little corner of the internet, built like a cosy studio: warm coffee tones, a desk lamp you can switch on, and a golden retriever puppy who naps under the desk.
+This repo is my little corner of the internet, built like a cosy studio: soft periwinkle hues, a desk lamp you can switch on, and a golden retriever puppy who naps under the desk.
 
 ---
 

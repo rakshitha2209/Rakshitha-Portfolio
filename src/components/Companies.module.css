@@ -16,7 +16,7 @@
   isolation: isolate;
 }
 
-/* Soft latte wash that slides across the row */
+/* Soft mist wash that slides across the row */
 .row::before {
   content: '';
   position: absolute;

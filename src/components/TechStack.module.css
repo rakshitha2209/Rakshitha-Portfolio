@@ -45,13 +45,13 @@
 @media (hover: hover) {
   .chip:hover {
     translate: 0 -2px;
-    background: var(--latte);
-    border-color: var(--cappuccino);
+    background: var(--mist);
+    border-color: var(--lilac);
   }
 
   :root[data-theme='dark'] .chip:hover {
-  background: color-mix(in srgb, var(--mocha) 45%, var(--surface));
-  border-color: color-mix(in srgb, var(--cappuccino) 45%, transparent);
+  background: color-mix(in srgb, var(--indigo) 45%, var(--surface));
+  border-color: color-mix(in srgb, var(--lilac) 45%, transparent);
   }
 }
 

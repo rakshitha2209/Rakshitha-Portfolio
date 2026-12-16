@@ -18,7 +18,7 @@ const COLORS: Record<string, string> = {
   g: '#f0c75e', // gold tag
   t: '#e07a7a', // tongue
   w: '#ffffff', // eye shine
-  z: '#a97b50', // sleepy z
+  z: '#7f83dc', // sleepy z
   h: '#d9708f', // heart
 };
 

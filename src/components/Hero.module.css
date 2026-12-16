@@ -30,8 +30,8 @@
   display: block;
   width: fit-content;
   padding-bottom: 0.08em; /* room for descenders under background-clip */
-  /* Slow mocha → espresso shimmer; the lightest stop is 6.2:1 on cream (large text needs 3:1). */
-  background: linear-gradient(100deg, var(--espresso) 0%, var(--mocha) 35%, #7d4f30 55%, var(--mocha) 75%, var(--espresso) 100%);
+  /* Slow indigo → violet shimmer; the lightest stop is 6.1:1 on paper (large text needs 3:1). */
+  background: linear-gradient(100deg, var(--midnight) 0%, var(--indigo) 35%, #6d3fc0 55%, var(--indigo) 75%, var(--midnight) 100%);
   background-size: 250% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -46,7 +46,7 @@
 
 :root[data-theme='dark'] .first,
 :root[data-theme='dark'] .last {
-  background-image: linear-gradient(100deg, #eadbc6 0%, #d2b48f 40%, #e8d3b8 60%, #eadbc6 100%);
+  background-image: linear-gradient(100deg, #dfe0f5 0%, #aeb1ff 40%, #d4c2ff 60%, #dfe0f5 100%);
 }
 
 @keyframes shimmer {
