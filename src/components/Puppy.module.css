@@ -1,5 +1,5 @@
 .shadow {
-  fill: rgba(43, 30, 22, 0.12);
+  fill: rgba(38, 37, 107, 0.12);
 }
 
 :root[data-theme='dark'] .shadow {

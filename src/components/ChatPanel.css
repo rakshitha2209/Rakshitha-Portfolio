@@ -2,7 +2,7 @@
 
 .chat {
   position: fixed;
-  right: max(1rem, env(safe-area-inset-right));
+  left: max(1rem, env(safe-area-inset-left));
   bottom: max(1rem, env(safe-area-inset-bottom));
   z-index: 95;
   display: grid;
@@ -12,18 +12,18 @@
   border: 1px solid color-mix(in srgb, var(--lilac) 70%, transparent);
   border-radius: 18px;
   background:
-    radial-gradient(120% 40% at 100% 0%, color-mix(in srgb, var(--mist) 70%, transparent), transparent 70%),
+    radial-gradient(120% 40% at 0% 0%, color-mix(in srgb, var(--mist) 70%, transparent), transparent 70%),
     var(--bg);
   box-shadow:
     0 0 0 4px color-mix(in srgb, var(--mist) 45%, transparent),
-    0 30px 60px -28px rgba(43, 30, 22, 0.5);
+    0 30px 60px -28px rgba(38, 37, 107, 0.5);
   overflow: hidden;
-  transform-origin: bottom right;
+  transform-origin: bottom left;
 }
 
 :root[data-theme='dark'] .chat {
   background:
-    radial-gradient(120% 40% at 100% 0%, color-mix(in srgb, var(--indigo) 40%, transparent), transparent 70%),
+    radial-gradient(120% 40% at 0% 0%, color-mix(in srgb, var(--indigo) 40%, transparent), transparent 70%),
     var(--surface);
   box-shadow:
     0 0 0 4px color-mix(in srgb, var(--indigo) 35%, transparent),
